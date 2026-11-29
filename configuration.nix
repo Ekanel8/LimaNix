@@ -1,8 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, prismlauncher, ... }:
 {
   ############ PKGS ############
   environment.systemPackages = with pkgs; [
     # nano (default)
+    prismlauncher.packages.${pkgs.system}.prismlauncher
+    javaPackages.compiler.temurin-bin.jre-25
     govc
     guestfs-tools
     qemu-utils

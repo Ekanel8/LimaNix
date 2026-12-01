@@ -3,10 +3,11 @@
 
   inputs = {
     prismlauncher.url = "github:PrismLauncher/PrismLauncher/ce0a730531453c271b9aff19d8481fbd946a8f0c";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
+    obsidian.url = "github:NixOS/nixpkgs/bd3be15c1ab9b9cb5049ccf45df2c93d00fae14f";
+    # nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    home-manager-unstable = {
+    home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -16,12 +17,12 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-stable, home-manager, noctalia, prismlauncher, ... }:
+  outputs = inputs@{ nixpkgs, home-manager, noctalia, prismlauncher, obsidian, ... }:
   {
 	nixosConfigurations = {
       tardis = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit inputs prismlauncher; };
+        specialArgs = { inherit inputs prismlauncher obsidian; };
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager

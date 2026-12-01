@@ -1,9 +1,17 @@
-{ pkgs, prismlauncher, ... }:
+{ pkgs, prismlauncher, obsidian, ... }:
+let
+  obsidianPkgs = import obsidian {
+    system = pkgs.system;
+    config.allowUnfree = true;
+  };
+in
 {
   ############ PKGS ############
   environment.systemPackages = with pkgs; [
     # nano (default)
     prismlauncher.packages.${pkgs.system}.prismlauncher
+    shellcheck
+    obsidianPkgs.obsidian
     javaPackages.compiler.temurin-bin.jre-25
     govc
     guestfs-tools
@@ -37,9 +45,9 @@
     dnsutils
     getent
     herdr
-    easyeffects
     packer
     terraform
+    terraform-ls
     ansible
     git
     tree
@@ -63,7 +71,6 @@
     package-version-server
     discord
     kitty
-    obsidian
     grim
     slurp
     xray
@@ -94,14 +101,14 @@
   ];
 
   nix.settings = {
-     extra-substituters = [
-       "https://noctalia.cachix.org"
-     ];
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+    ];
 
-     extra-trusted-public-keys = [
-       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-     ];
-   };
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
 
   ############ Systemd ############
   services.gnome.gnome-keyring.enable = true;
@@ -113,14 +120,22 @@
   security.pam.services.login.enableGnomeKeyring = true;
 
   ############ Interactions ############
-  programs.noctalia.enable = true; #recommendedServices.enable = true;
+  programs.noctalia.enable = true; # recommendedServices.enable = true;
   programs.hyprland.enable = true;
   programs.fish.enable = true;
-  programs.throne = { enable = true; tunMode.enable = true; };
+  programs.throne = {
+    enable = true;
+    tunMode.enable = true;
+  };
   programs.gpu-screen-recorder.enable = true;
   programs.virt-manager.enable = true;
-  virtualisation.docker = { enable = true; enableOnBoot = false; };
-  virtualisation.libvirtd = { enable = true; };
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = false;
+  };
+  virtualisation.libvirtd = {
+    enable = true;
+  };
 
   ############ Environment ############
   environment.variables = {
@@ -128,12 +143,14 @@
   };
 
   ############ System (Do not change) ############
-  nix.settings.experimental-features   = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nixpkgs.config.allowUnfree = true;
   system.stateVersion = "25.05";
   services.logind.settings.Login.HandlePowerKey = "ignore";
-  imports =
-  [
+  imports = [
     ./modules
     ./hardware-configuration.nix
   ];

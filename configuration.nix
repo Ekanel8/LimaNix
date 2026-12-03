@@ -1,4 +1,9 @@
-{ pkgs, prismlauncher, obsidian, ... }:
+{
+  pkgs,
+  prismlauncher,
+  obsidian,
+  ...
+}:
 let
   obsidianPkgs = import obsidian {
     system = pkgs.system;
@@ -44,7 +49,6 @@ in
     remmina
     dnsutils
     getent
-    herdr
     packer
     terraform
     terraform-ls

@@ -61,9 +61,6 @@ widget_order = [
     "lockscreen-login-box@FALLBACK",
     "lockscreen-login-box@HDMI-A-1",
     "lockscreen-login-box@eDP-1",
-    "lockscreen-widget-0000000000000002",
-    "lockscreen-widget-0000000000000003",
-    "lockscreen-widget-0000000000000004",
     "lockscreen-widget-0000000000000005"
 ]
 

@@ -23,4 +23,8 @@
     loader.timeout = 3;
   };
   services.logind.settings.Login.HandlePowerKey = "ignore";
+  services.logind.settings.Login = {
+    IdleAction = "poweroff";
+    IdleActionSec = "30m";
+  };
 }

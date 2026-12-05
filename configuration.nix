@@ -14,6 +14,7 @@ in
   ############ PKGS ############
   environment.systemPackages = with pkgs; [
     # nano (default)
+    jq
     prismlauncher.packages.${pkgs.system}.prismlauncher
     shellcheck
     obsidianPkgs.obsidian
@@ -138,7 +139,7 @@ in
     enableOnBoot = false;
   };
   virtualisation.libvirtd = {
-    enable = true;
+    enable = false;
   };
 
   ############ Environment ############
@@ -153,7 +154,6 @@ in
   ];
   nixpkgs.config.allowUnfree = true;
   system.stateVersion = "25.05";
-  services.logind.settings.Login.HandlePowerKey = "ignore";
   imports = [
     ./modules
     ./hardware-configuration.nix

@@ -171,6 +171,7 @@ widget_order = [
 background_opacity = 0.99999997764825821
 
 [plugin_settings."dmopp/nixos-updates"]
+check_interval_hours = 4
 flake_dir = "/home/doc/.dotfiles"
 
 [plugin_settings."noctalia/screen_recorder"]

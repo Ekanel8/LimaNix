@@ -1,15 +1,8 @@
 {
   pkgs,
   prismlauncher,
-  obsidian,
   ...
 }:
-let
-  obsidianPkgs = import obsidian {
-    system = pkgs.system;
-    config.allowUnfree = true;
-  };
-in
 {
   ############ PKGS ############
   environment.systemPackages = with pkgs; [
@@ -17,7 +10,7 @@ in
     jq
     prismlauncher.packages.${pkgs.system}.prismlauncher
     shellcheck
-    obsidianPkgs.obsidian
+    obsidian
     javaPackages.compiler.temurin-bin.jre-25
     govc
     guestfs-tools

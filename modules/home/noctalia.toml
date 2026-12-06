@@ -211,16 +211,16 @@ directory = "/home/doc/.dotfiles/img/wallpapers"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/doc/.dotfiles/img/wallpapers/1.png"
+    path = "/home/doc/.dotfiles/img/wallpapers/2.jpg"
 
     [wallpaper.last]
-    path = "/home/doc/.dotfiles/img/wallpapers/1.png"
+    path = "/home/doc/.dotfiles/img/wallpapers/2.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/doc/.dotfiles/img/wallpapers/1.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/doc/.dotfiles/img/wallpapers/1.png"
+    path = "/home/doc/.dotfiles/img/wallpapers/2.jpg"
 
 [widget.clock]
 scale = 1.5
